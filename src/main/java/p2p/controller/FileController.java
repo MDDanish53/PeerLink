@@ -129,7 +129,6 @@ public class FileController {
                 }
 
                 int port = fileSharer.offerFile(filePath);
-                new Thread(() -> fileSharer.startFileServer(port)).start();
                 String jsonResponse = "{\"port\": " + port + "}";
                 headers.add("Content-Type", "application/json");
                 exchange.sendResponseHeaders(200, jsonResponse.getBytes().length);
@@ -250,7 +249,7 @@ public class FileController {
             }
 
             String path = exchange.getRequestURI().getPath();
-            String portStr = path.substring(path.lastIndexOf('/' + 1));
+            String portStr = path.substring(path.lastIndexOf('/') + 1);
             try {
                 int port = Integer.parseInt(portStr);
 
