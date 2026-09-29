@@ -37,7 +37,7 @@ sudo apt install -y maven
 
 # Clone repository (uncomment and modify if using Git)
 # echo "Cloning repository..."
-git clone https://github.com/yourusername/peerlink.git
+git clone https://github.com/MDDanish53/PeerLink.git
 cd peerlink
 
 # Build backend
